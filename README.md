@@ -4,7 +4,9 @@ Kode dan data dashboard laporan keuangan restoran Jembar (5 cabang). Dashboard i
 
 Dashboard yang aktif: https://claude.ai/artifact/PySHmKUPJaFSAC8hLT6egg
 
-> **Repo ini privat.** Isinya data keuangan dan gaji karyawan. Jangan ubah menjadi publik.
+Versi web (GitHub Pages): https://pasaaziz-sketch.github.io/dashboard-jembar/
+
+> **Repo ini publik.** Semua isinya, termasuk data keuangan dan gaji karyawan di `data/` dan `docs/data/`, bisa dilihat siapa pun.
 
 ## Isi repo
 
@@ -12,6 +14,8 @@ Dashboard yang aktif: https://claude.ai/artifact/PySHmKUPJaFSAC8hLT6egg
 |---|---|
 | `dashboard/` | Kode tampilan: `index.html`, `app.css` dan skrip JS |
 | `data/sheet/` | Data dari Google Sheet dalam format CSV: penjualan harian, kategori pengeluaran, metode bayar, jajanan dan daftar gaji |
+| `docs/` | Versi web mandiri untuk GitHub Pages: kode yang sama ditambah `runtime.js` (pengganti runtime Claude) |
+| `tools/build_pages.py` | Membangun ulang `docs/` dari `dashboard/` dan `data/` |
 | `data/input/` | Salinan data yang sudah diinput lewat dashboard per 10 Des 2026: transaksi buku kas, input gaji dan daftar cabang |
 
 ### Skrip di `dashboard/`
@@ -30,9 +34,17 @@ Skrip dimuat dengan urutan seperti di bawah.
 | `login.js` | Login dengan nama dan PIN, logout, batas waktu sesi |
 | `export.js` | Ekspor semua laporan ke PDF dan CSV |
 
+## Versi web (GitHub Pages)
+
+- Folder `docs/` dipublikasikan lewat GitHub Pages (branch `main`, folder `/docs`).
+- `runtime.js` menggantikan runtime dashboard Claude: memuat CSV dari `docs/data/`, menjalankan perhitungan dan menggambar ulang tampilan.
+- **Input disimpan di browser masing-masing (localStorage)**, bukan di server. Data yang diinput di satu perangkat tidak terlihat di perangkat lain. Pakai menu Pengaturan → Penyimpanan & cadangan untuk mengunduh dan memulihkan data.
+- Login nama + PIN juga hanya berlaku di browser itu. Login ini bukan pengaman data, karena semua data sheet terbuka di repo publik.
+- Setelah mengubah `dashboard/` atau `data/`, jalankan `python3 tools/build_pages.py`, lalu commit dan push.
+
 ## Catatan penting
 
-- Kode ini berjalan di dalam runtime dashboard Claude. Runtime itu menyediakan `dash.calc`, `dash.draw`, penyimpanan data dan unduhan. Membuka `index.html` langsung di browser atau memasangnya di hosting biasa tidak akan berfungsi tanpa menulis ulang bagian data.
+- Folder `dashboard/` adalah versi untuk runtime dashboard Claude (`dash.calc`, `dash.draw`, penyimpanan data dan unduhan).
 - Akun login (nama dan hash PIN) sengaja **tidak** disertakan.
 - Nomor rekening dan email karyawan memang tidak pernah diambil dari sheet.
 - Data yang diinput setelah 10 Des 2026 hanya ada di dashboard. Repo ini perlu diperbarui ulang untuk menyalinnya.
