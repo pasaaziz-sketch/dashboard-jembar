@@ -1,0 +1,424 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<link rel="stylesheet" href="app.css">
+
+<div class="lk">
+  <section class="lk-login" id="login-layar" hidden>
+    <div class="lk-login-kartu">
+      <div class="lk-eyebrow" data-draw="subjudul-web" data-source="pengaturan_umum">—</div>
+      <h2 class="lk-login-judul" data-draw="judul-web" data-source="pengaturan_umum">—</h2>
+      <p class="lk-login-sub">Masuk untuk membuka laporan.</p>
+      <form class="lk-login-form" id="login-form">
+        <label>Nama pengguna<select class="kas-in" name="pengguna" data-draw="login-pengguna" data-source="akun_list"></select></label>
+        <label>PIN<input class="kas-in" type="password" name="pin" autocomplete="current-password" inputmode="numeric" placeholder="••••"></label>
+        <button class="kas-btn" type="submit">Masuk</button>
+      </form>
+      <p class="kas-msg" data-draw="login-pesan" hidden></p>
+      <button type="button" class="kas-del" id="login-pemilik" hidden>Masuk sebagai pemilik dashboard</button>
+    </div>
+  </section>
+
+  <div class="lk-topbar" id="navigasi">
+  <nav class="lk-tabs" id="tab-nav" role="tablist" aria-label="Bagian laporan">
+    <button type="button" class="lk-tabbtn" role="tab" data-tab="laporan" aria-selected="true">Laporan &amp; Buku kas</button>
+    <button type="button" class="lk-tabbtn" role="tab" data-tab="jajanan" aria-selected="false">Jajanan</button>
+    <button type="button" class="lk-tabbtn" role="tab" data-tab="gaji" aria-selected="false">Daftar Gaji</button>
+    <button type="button" class="lk-tabbtn" role="tab" data-tab="slip" aria-selected="false">Slip Gaji</button>
+    <button type="button" class="lk-tabbtn" role="tab" data-tab="pengaturan" aria-selected="false">⚙ Pengaturan</button>
+  </nav>
+  <div class="lk-topkanan">
+    <div class="lk-cabbar" id="pilih-cabang">
+      <label for="lk-cabang">Cabang</label>
+      <select id="lk-cabang" class="dash-select lk-cabsel" aria-label="Pilih cabang" data-draw="cab-top" data-source="daftar_cabang"></select>
+    </div>
+    <button type="button" class="lk-akun" id="akun-chip" data-draw="akun">—</button>
+    <button type="button" class="lk-akun lk-keluar" id="tombol-keluar" hidden>Keluar</button>
+  </div>
+  </div>
+
+  <header id="judul">
+    <div class="lk-eyebrow" data-draw="subjudul-web" data-source="pengaturan_umum">—</div>
+    <h1 class="lk-title" data-draw="judul-web" data-source="pengaturan_umum">—</h1>
+    <p class="lk-take" id="kalimat-utama"><b data-draw="t-cab">—</b> — sampai <b data-draw="t-sd">—</b>, pendapatan <b data-draw="t-pend">—</b> dan pengeluaran <b data-draw="t-peng">—</b>, sehingga profit <b data-draw="t-prof">—</b> (margin <b data-draw="t-mar">—</b>). Profit bulanan tertinggi: <b data-draw="t-best">—</b>.</p>
+  </header>
+
+  <section class="lk-tab" id="laporan">
+    <div class="lk-bar" id="pilih-periode">
+      <label for="lk-periode">Periode</label>
+      <select id="lk-periode" class="dash-select" aria-label="Periode">
+        <option value="Setahun">Setahun (Jan–Des 2026)</option>
+        <option value="Jan">Januari</option><option value="Feb">Februari</option><option value="Mar">Maret</option>
+        <option value="Apr">April</option><option value="Mei">Mei</option><option value="Jun">Juni</option>
+        <option value="Jul">Juli</option><option value="Agu">Agustus</option><option value="Sep">September</option>
+        <option value="Okt">Oktober</option><option value="Nov">November</option><option value="Des">Desember</option>
+        <option value="Kustom">Pilih tanggal sendiri…</option>
+      </select>
+      <span class="lk-rentang" id="lk-rentang" hidden>
+        <input type="date" class="kas-in" id="lk-dari" min="2026-01-01" max="2026-12-31" aria-label="Dari tanggal">
+        <span class="lk-hint">sampai</span>
+        <input type="date" class="kas-in" id="lk-sampai" min="2026-01-01" max="2026-12-31" aria-label="Sampai tanggal">
+      </span>
+      <span class="lk-hint" id="lk-hint-bulan">Klik batang bulan atau baris tabel untuk memilih bulan; klik baris cabang untuk melihat cabang itu.</span>
+      <span class="lk-hint" id="lk-hint-rentang" hidden>Rincian pengeluaran dan metode bayar Cihaurbeuti dari sheet hanya tersedia per bulan, jadi ikut dihitung bila bulannya tercakup penuh.</span>
+    </div>
+
+    <div class="lk-export" data-tab="laporan" id="ekspor-laporan">
+      <span class="lk-lab">Ekspor</span>
+      <select class="dash-select" aria-label="Laporan yang diekspor">
+        <option value="semua">Semua laporan di tab ini</option>
+        <option value="cabang">Perbandingan cabang</option>
+        <option value="bulanan">Rekap per bulan</option>
+        <option value="harian">Arus harian</option>
+        <option value="kategori">Rincian pengeluaran</option>
+        <option value="kanal">Pendapatan per metode bayar</option>
+        <option value="kas">Buku kas</option>
+      </select>
+      <button type="button" class="kas-btn sec" data-fmt="csv">⬇ CSV</button>
+      <button type="button" class="kas-btn" data-fmt="pdf">⬇ PDF</button>
+      <span class="lk-hint">Mengikuti cabang dan periode yang dipilih.</span>
+      <p class="kas-msg" data-draw="exp-pesan" hidden></p>
+    </div>
+
+    <section class="lk-sec" id="perbandingan-cabang">
+      <h2>Perbandingan cabang — <span data-draw="lbl">—</span></h2>
+      <p class="lk-note">Saldo kas adalah saldo sekarang di buku kas. Gaji dihitung menurut tanggal bayar.</p>
+      <div class="lk-tw">
+        <table class="lk-tbl" data-source="per_cabang" data-row-key="cabang,periode" id="tabel-cabang">
+          <thead><tr><th data-field="cabang">Cabang</th><th data-field="pendapatan">Pendapatan</th><th data-field="pengeluaran">Pengeluaran</th><th data-field="profit">Profit</th><th data-field="margin">Margin</th><th data-field="laba_jajanan">Laba jajanan</th><th data-field="gaji_dibayar">Gaji dibayar</th><th data-field="saldo_kas">Saldo kas</th></tr></thead>
+          <tbody data-draw="tb-cabang"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="lk-kpis" id="kpi">
+      <div class="lk-card" id="kpi-pendapatan"><div class="lk-lab">Pendapatan</div><div data-draw="kpi-pend" class="dash-skeleton">—</div></div>
+      <div class="lk-card" id="kpi-pengeluaran"><div class="lk-lab">Pengeluaran</div><div data-draw="kpi-peng" class="dash-skeleton">—</div></div>
+      <div class="lk-card" id="kpi-profit"><div class="lk-lab">Profit</div><div data-draw="kpi-prof" class="dash-skeleton">—</div></div>
+      <div class="lk-card" id="kpi-margin"><div class="lk-lab">Margin profit</div><div data-draw="kpi-mar" class="dash-skeleton">—</div></div>
+      <div class="lk-card" id="kpi-rata"><div class="lk-lab">Rata-rata pendapatan per hari buka</div><div data-draw="kpi-rata" class="dash-skeleton">—</div></div>
+    </div>
+
+    <section class="lk-sec" id="tren-bulanan">
+      <h2>Pendapatan, pengeluaran dan profit per bulan — <span data-draw="lbl-cab">—</span></h2>
+      <p class="lk-note">Saung Jembar Cihaurbeuti dari laporan penjualan harian di sheet; semua cabang juga dari buku kas di bawah.</p>
+      <div class="lk-legend" data-source="ringkasan"><span><i class="lk-sw" data-i="0"></i>Pendapatan</span><span><i class="lk-sw" data-i="1"></i>Pengeluaran</span><span><i class="lk-sw" data-i="2"></i>Profit</span></div>
+      <div class="lk-chart" data-draw="ch-bulan" data-source="ringkasan"></div>
+    </section>
+
+    <section class="lk-sec" id="tren-harian">
+      <h2>Arus harian — <span data-draw="lbl">—</span></h2>
+      <p class="lk-note">Garis terputus pada hari tanpa transaksi.</p>
+      <div class="lk-legend" data-source="harian_gabungan"><span><i class="lk-sw" data-i="0"></i>Pendapatan</span><span><i class="lk-sw" data-i="1"></i>Pengeluaran</span></div>
+      <div class="lk-chart" data-draw="ch-harian" data-source="harian_gabungan"></div>
+    </section>
+
+    <div class="lk-two">
+      <section class="lk-sec" id="rincian-pengeluaran">
+        <h2>Rincian pengeluaran — <span data-draw="lbl">—</span></h2>
+        <p class="lk-note">Dari buku kas, dikelompokkan menurut kategori.</p>
+        <div class="lk-list" data-draw="ls-kat" data-source="kategori_periode"></div>
+      </section>
+      <section class="lk-sec" id="kanal-pendapatan">
+        <h2>Pendapatan per metode bayar — <span data-draw="lbl">—</span></h2>
+        <p class="lk-note">Dari setoran di buku kas; dipakai untuk melihat porsi tiap metode.</p>
+        <div class="lk-list" data-draw="ls-kanal" data-source="kanal_periode"></div>
+      </section>
+    </div>
+
+    <section class="lk-sec" id="tabel-bulanan">
+      <h2>Rekap per bulan — <span data-draw="lbl-cab">—</span></h2>
+      <div class="lk-tw">
+        <table class="lk-tbl" data-source="ringkasan" data-row-key="cabang,periode">
+          <thead><tr><th data-field="periode">Bulan</th><th data-field="pendapatan">Pendapatan</th><th data-field="pengeluaran">Pengeluaran</th><th data-field="profit">Profit</th><th data-field="margin">Margin</th><th data-field="hari_buka">Hari buka</th></tr></thead>
+          <tbody data-draw="tb-bulan"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lk-sec" id="buku-kas">
+      <h2>Buku kas — <span data-draw="lbl-cab">—</span></h2>
+      <p class="lk-note">Catat pemasukan dan pengeluaran tiap cabang di sini. Saldo dihitung per cabang: saldo awal + pemasukan − pengeluaran. Transaksi ini ikut masuk ke laporan di atas.</p>
+      <div class="lk-kpis" id="kas-ringkas">
+        <div class="lk-card" id="kas-kartu-awal"><div class="lk-lab">Saldo awal</div><div class="lk-big" data-draw="kas-awal">—</div></div>
+        <div class="lk-card" id="kas-kartu-masuk"><div class="lk-lab">Total pemasukan</div><div class="lk-big" data-draw="kas-masuk">—</div></div>
+        <div class="lk-card" id="kas-kartu-keluar"><div class="lk-lab">Total pengeluaran</div><div class="lk-big" data-draw="kas-keluar">—</div></div>
+        <div class="lk-card" id="kas-kartu-saldo"><div class="lk-lab">Saldo kas sekarang</div><div class="lk-big" data-draw="kas-saldo">—</div><div class="lk-sub" data-draw="kas-jml"></div></div>
+      </div>
+      <p class="lk-viewnote viewer-only">Mode lihat saja — hanya admin yang bisa menambah, mengubah atau menghapus data. Atur admin di menu Pengaturan.</p>
+      <form class="kas-form admin-only" id="kas-form" style="margin-top:var(--cds-gap-md)">
+        <label>Cabang<select class="kas-in cab-pilih" name="cabang" data-draw="cab-opsi" data-source="daftar_cabang" required></select></label>
+        <label>Tanggal<input class="kas-in" type="date" name="tanggal" id="kas-tanggal" required></label>
+        <label>Jenis<select class="kas-in" name="jenis" id="kas-jenis"><option value="Pemasukan">Pemasukan</option><option value="Pengeluaran" selected>Pengeluaran</option></select></label>
+        <label>Kategori<select class="kas-in" name="kategori" id="kas-kategori">
+          <optgroup label="Pemasukan"><option>Pendapatan Tunai</option><option>Pendapatan Non Tunai (QR/Debit/Transfer)</option><option>Pendapatan Wedding</option><option>Tambahan Kas</option><option>Pemasukan Lain-lain</option></optgroup>
+          <optgroup label="Pengeluaran"><option>Pengeluaran Kasir</option><option>Ayam</option><option>Gurame &amp; Seafood</option><option>Beras</option><option>Belanja Pasar</option><option>Daging (H. Omay)</option><option>Jajanan &amp; Otak-otak</option><option>Buah</option><option>Gas</option><option>Koperasi</option><option>Gaji &amp; Upah Karyawan</option><option>PPN &amp; Pajak</option><option>Setoran Pemilik</option><option selected>Pengeluaran Lain-lain</option></optgroup>
+        </select></label>
+        <label class="wide">Keterangan<input class="kas-in" type="text" name="keterangan" maxlength="200" placeholder="mis. Belanja sayur pasar pagi" required></label>
+        <label>Jumlah (Rp)<input class="kas-in" type="text" inputmode="numeric" name="jumlah" placeholder="mis. 250.000" required></label>
+        <button class="kas-btn" type="submit">Simpan transaksi</button>
+      </form>
+      <p class="kas-msg" id="kas-pesan" data-draw="kas-pesan" hidden></p>
+      <form class="kas-awal admin-only" id="kas-awal-form">
+        <span>Atur saldo awal kas untuk</span>
+        <select class="kas-in cab-pilih" name="cabang" data-draw="cab-opsi" data-source="daftar_cabang" style="width:auto" required></select>
+        <input class="kas-in" type="text" inputmode="numeric" name="saldo_awal" placeholder="mis. 8.000.000">
+        <button class="kas-btn sec" type="submit">Simpan saldo awal</button>
+      </form>
+      <div class="lk-tw" style="margin-top:var(--cds-gap-md)">
+        <table class="lk-tbl" data-source="buku_kas" data-row-key="id" id="kas-tabel">
+          <thead><tr><th data-field="tanggal">Tanggal</th><th data-field="cabang" class="col-cab">Cabang</th><th data-field="keterangan">Keterangan</th><th data-field="kategori">Kategori</th><th data-field="masuk">Pemasukan</th><th data-field="keluar">Pengeluaran</th><th data-field="saldo">Saldo</th><th></th></tr></thead>
+          <tbody data-draw="kas-tbl"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <details id="catatan">
+      <summary>Catatan tentang data</summary>
+      <ul>
+        <li>Saung Jembar Cihaurbeuti: pendapatan dan pengeluaran 1 Jan–9 Des 2026 dari kolom “Laporan Penjualan Tanggal” di tab PEMASUKAN &amp; PENGELUARAN. Cabang lain diisi lewat Buku kas.</li>
+        <li>Dari Buku kas, pemasukan dihitung sebagai pendapatan kecuali kategori “Tambahan Kas”, dan pengeluaran dihitung kecuali “Setoran Pemilik”.</li>
+        <li>Rincian pengeluaran Cihaurbeuti dikelompokkan dari keterangan buku kas di sheet. Metode bayar Cihaurbeuti dari baris setoran di sheet; totalnya bisa berbeda dari pendapatan penjualan, jadi yang dibaca adalah porsinya.</li>
+        <li>Transaksi lama tanpa cabang dianggap milik Saung Jembar Cihaurbeuti.</li>
+        <li>Semua input disimpan di dashboard ini (terpisah dari Google Sheets). Hanya editor yang bisa menyimpan; semua yang bisa membuka dashboard bisa melihat data semua cabang.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="lk-tab" id="jajanan" hidden>
+    <div>
+      <h2 class="lk-h">Jajanan — <span data-draw="lbl-cab">—</span></h2>
+      <p class="lk-take" id="jj-kalimat">Sampai <b data-draw="jj-sd">—</b>, penjualan jajanan mencapai <b data-draw="jj-pend">—</b> dengan HPP <b data-draw="jj-hpp">—</b>, sehingga laba <b data-draw="jj-laba">—</b> (margin <b data-draw="jj-mar">—</b>).</p>
+    </div>
+    <div class="lk-export" data-tab="jajanan" id="ekspor-jajanan">
+      <span class="lk-lab">Ekspor</span>
+      <select class="dash-select" aria-label="Laporan yang diekspor">
+        <option value="semua">Semua laporan jajanan</option>
+        <option value="jj_bulanan">Jajanan per bulan</option>
+        <option value="jj_harian">Catatan harian jajanan</option>
+      </select>
+      <button type="button" class="kas-btn sec" data-fmt="csv">⬇ CSV</button>
+      <button type="button" class="kas-btn" data-fmt="pdf">⬇ PDF</button>
+      <span class="lk-hint">Mengikuti cabang yang dipilih.</span>
+      <p class="kas-msg" data-draw="exp-pesan" hidden></p>
+    </div>
+    <div class="lk-kpis" id="jj-saldo">
+      <div class="lk-card" id="jj-kartu-pend"><div class="lk-lab">Saldo pendapatan jajanan</div><div class="lk-big" data-draw="jj-s-pend">—</div><div class="lk-sub">Uang jajanan setelah dibayar ke pemasok</div></div>
+      <div class="lk-card" id="jj-kartu-laba"><div class="lk-lab">Saldo laba</div><div class="lk-big" data-draw="jj-s-laba">—</div><div class="lk-sub">Laba terkumpul setelah penarikan</div></div>
+      <div class="lk-card" id="jj-kartu-hpp"><div class="lk-lab">Saldo HPP</div><div class="lk-big" data-draw="jj-s-hpp">—</div><div class="lk-sub">Modal jajanan yang belum dibayarkan</div></div>
+      <div class="lk-card" id="jj-kartu-bayar"><div class="lk-lab">Total bayar jajanan</div><div class="lk-big" data-draw="jj-bayar">—</div><div class="lk-sub">Dibayar ke pemasok tahun ini</div></div>
+    </div>
+
+    <p class="lk-viewnote viewer-only">Mode lihat saja — hanya admin yang bisa menambah atau mengubah catatan jajanan.</p>
+    <section class="lk-sec admin-only" id="jj-input">
+      <h2>Input jajanan harian</h2>
+      <p class="lk-note">Pemasukan = hasil penjualan jajanan, HPP = modal barang yang terjual, Pengeluaran = uang yang dibayarkan ke pemasok. Laba dihitung otomatis dan saldo cabang itu ikut diperbarui.</p>
+      <form class="kas-form" id="jj-form">
+        <label>Cabang<select class="kas-in cab-pilih" name="cabang" data-draw="cab-opsi" data-source="daftar_cabang" required></select></label>
+        <label>Tanggal<input class="kas-in" type="date" name="tanggal" id="jj-in-tanggal" required></label>
+        <label>Pemasukan / pendapatan (Rp)<input class="kas-in" type="text" inputmode="numeric" name="pendapatan" placeholder="mis. 450.000"></label>
+        <label>HPP (Rp)<input class="kas-in" type="text" inputmode="numeric" name="hpp" placeholder="mis. 310.000"></label>
+        <label>Pengeluaran / bayar jajanan (Rp)<input class="kas-in" type="text" inputmode="numeric" name="bayar_jajanan" placeholder="0"></label>
+        <label class="wide">Keterangan<input class="kas-in" type="text" name="keterangan" maxlength="200" placeholder="mis. Bayar K. Buah &amp; Lollipop"></label>
+        <button class="kas-btn" type="submit">Simpan</button>
+      </form>
+      <p class="kas-msg" style="color:var(--color-fg-muted)">Laba: <b data-draw="jj-preview">—</b></p>
+      <p class="kas-msg" id="jj-pesan" data-draw="jj-pesan" hidden></p>
+    </section>
+
+    <section class="lk-sec" id="jj-bulanan">
+      <h2>Pendapatan, HPP dan laba jajanan per bulan</h2>
+      <div class="lk-legend" data-source="jajanan_bulanan"><span><i class="lk-sw" data-i="0"></i>Pendapatan</span><span><i class="lk-sw" data-i="1"></i>HPP</span><span><i class="lk-sw" data-i="2"></i>Laba</span></div>
+      <div class="lk-chart" data-draw="jj-ch" data-source="jajanan_bulanan"></div>
+    </section>
+
+    <section class="lk-sec" id="jj-harian">
+      <h2>Catatan harian jajanan</h2>
+      <div class="lk-bar" style="margin-bottom:var(--cds-gap-md)">
+        <label for="jj-bulan">Bulan</label>
+        <select id="jj-bulan" class="dash-select" aria-label="Bulan jajanan">
+          <option value="Jan">Januari</option><option value="Feb">Februari</option><option value="Mar">Maret</option>
+          <option value="Apr">April</option><option value="Mei">Mei</option><option value="Jun">Juni</option>
+          <option value="Jul">Juli</option><option value="Agu">Agustus</option><option value="Sep">September</option>
+          <option value="Okt">Oktober</option><option value="Nov">November</option><option value="Des" selected>Desember</option>
+        </select>
+      </div>
+      <div class="lk-tw">
+        <table class="lk-tbl" data-source="jajanan_gabungan" data-row-key="id" id="jj-tabel">
+          <thead><tr><th data-field="tanggal">Tanggal</th><th data-field="cabang" class="col-cab">Cabang</th><th data-field="pendapatan">Pendapatan</th><th data-field="hpp">HPP</th><th data-field="laba">Laba</th><th data-field="bayar_jajanan">Bayar jajanan</th><th data-field="keterangan">Keterangan</th><th data-field="saldo_pendapatan">Saldo pendapatan</th><th data-field="saldo_laba">Saldo laba</th><th data-field="saldo_hpp">Saldo HPP</th><th data-field="sumber">Sumber</th><th></th></tr></thead>
+          <tbody data-draw="jj-tbl"></tbody>
+        </table>
+      </div>
+      <p class="lk-note" style="margin-top:var(--cds-gap-sm)">Tekan <b>Edit</b> (atau klik dua kali baris) untuk mengubah tanggal, pendapatan, HPP, bayar jajanan dan keterangan; Enter untuk simpan, Esc untuk batal. Laba dan saldo dihitung ulang otomatis. Baris dari sheet yang diubah ditandai “Sheet (dikoreksi)” dan bisa dikembalikan. Saldo dihitung per cabang.</p>
+    </section>
+  </section>
+
+  <section class="lk-tab" id="gaji" hidden>
+    <div>
+      <h2 class="lk-h">Daftar Gaji — <span data-draw="lbl-cab">—</span></h2>
+      <p class="lk-take">Periode <b data-draw="gj-periode">—</b>, dibayar tanggal <b data-draw="gj-tgl">—</b>. Nomor rekening dan email karyawan tidak ditampilkan.</p>
+    </div>
+    <div class="lk-bar">
+      <label for="gj-pilih">Periode gaji</label>
+      <select id="gj-pilih" class="dash-select" aria-label="Periode gaji" data-draw="gj-pilih" data-source="gaji_periode"></select>
+    </div>
+    <div class="lk-export" data-tab="gaji" id="ekspor-gaji">
+      <span class="lk-lab">Ekspor</span>
+      <select class="dash-select" aria-label="Laporan yang diekspor">
+        <option value="semua">Semua laporan gaji</option>
+        <option value="gaji">Daftar gaji</option>
+        <option value="gaji_posisi">Gaji per bagian</option>
+      </select>
+      <button type="button" class="kas-btn sec" data-fmt="csv">⬇ CSV</button>
+      <button type="button" class="kas-btn" data-fmt="pdf">⬇ PDF</button>
+      <span class="lk-hint">Mengikuti cabang dan periode gaji yang dipilih.</span>
+      <p class="kas-msg" data-draw="exp-pesan" hidden></p>
+    </div>
+    <div class="lk-kpis" id="gj-kpi">
+      <div class="lk-card" id="gj-kartu-total"><div class="lk-lab">Total gaji dibayar</div><div class="lk-big" data-draw="gj-total">—</div></div>
+      <div class="lk-card" id="gj-kartu-org"><div class="lk-lab">Karyawan dibayar</div><div class="lk-big" data-draw="gj-org">—</div></div>
+      <div class="lk-card" id="gj-kartu-rata"><div class="lk-lab">Rata-rata per karyawan</div><div class="lk-big" data-draw="gj-rata">—</div></div>
+    </div>
+
+    <p class="lk-viewnote viewer-only">Mode lihat saja — hanya admin yang bisa menambah atau mengubah gaji.</p>
+    <section class="lk-sec admin-only" id="gj-input">
+      <h2>Input gaji karyawan</h2>
+      <p class="lk-note">Ketik nama karyawan yang sudah ada untuk mengisi posisi dan gaji per hari otomatis. Gunakan nama periode baru (mis. “16–31 Desember 2026”) untuk membuat periode gaji berikutnya.</p>
+      <form class="kas-form" id="gj-form">
+        <label>Cabang<select class="kas-in cab-pilih" name="cabang" data-draw="cab-opsi" data-source="daftar_cabang" required></select></label>
+        <label class="wide">Periode<input class="kas-in" type="text" name="periode" id="gj-in-periode" maxlength="60" placeholder="mis. 16–31 Desember 2026" required></label>
+        <label>Tanggal bayar<input class="kas-in" type="date" name="tgl_bayar" required></label>
+        <label class="wide">Nama karyawan<input class="kas-in" type="text" name="nama" list="gj-nama-list" maxlength="60" autocomplete="off" required></label>
+        <label>Posisi<input class="kas-in" type="text" name="posisi" list="gj-posisi-list" maxlength="40" required></label>
+        <label>Hari kerja<input class="kas-in" type="number" name="hari_kerja" min="0" max="31" step="1" required></label>
+        <label>Gaji per hari (Rp)<input class="kas-in" type="text" inputmode="numeric" name="gaji_harian" placeholder="mis. 75.000" required></label>
+        <label>Bonus (Rp)<input class="kas-in" type="text" inputmode="numeric" name="bonus" placeholder="0"></label>
+        <label>Denda telat (Rp)<input class="kas-in" type="text" inputmode="numeric" name="denda_telat" placeholder="0"></label>
+        <label>BPJS (Rp)<input class="kas-in" type="text" inputmode="numeric" name="bpjs" placeholder="0"></label>
+        <label>Kasbon (Rp)<input class="kas-in" type="text" inputmode="numeric" name="kasbon" placeholder="0"></label>
+        <label>Pinjaman (Rp)<input class="kas-in" type="text" inputmode="numeric" name="pinjaman" placeholder="0"></label>
+        <button class="kas-btn" type="submit">Simpan gaji</button>
+      </form>
+      <datalist id="gj-nama-list" data-draw="gj-nama-list"></datalist>
+      <datalist id="gj-posisi-list"><option value="DEPAN"></option><option value="DAPUR"></option><option value="HEAD KITCHEN"></option><option value="LEADER"></option></datalist>
+      <p class="kas-msg" style="color:var(--color-fg-muted)">Total diterima: <b data-draw="gj-preview">—</b></p>
+      <p class="kas-msg" id="gj-pesan" data-draw="gj-pesan" hidden></p>
+    </section>
+
+    <section class="lk-sec" id="gj-posisi">
+      <h2>Gaji per bagian</h2>
+      <div class="lk-list" data-draw="gj-pos" data-source="gaji_posisi" style="min-height:80px"></div>
+    </section>
+    <section class="lk-sec" id="gj-daftar">
+      <h2>Rincian per karyawan</h2>
+      <p class="lk-note">Tekan <b>Edit</b> (atau klik dua kali baris) untuk mengubah nama, posisi, hari kerja, gaji/hari, bonus, denda, BPJS, kasbon dan pinjaman; Enter untuk simpan, Esc untuk batal. Gaji pokok dan jumlah diterima dihitung otomatis. Tekan <b>Slip</b> untuk membuka slip gajinya.</p>
+      <div class="lk-tw">
+        <table class="lk-tbl" data-source="gaji_gabungan" data-row-key="id" id="gj-tabel">
+          <thead><tr><th data-field="no">No</th><th data-field="cabang" class="col-cab">Cabang</th><th data-field="nama">Nama</th><th data-field="posisi">Posisi</th><th data-field="hari_kerja">Hari kerja</th><th data-field="gaji_harian">Gaji/hari</th><th data-field="gaji_pokok">Gaji pokok</th><th data-field="bonus">Bonus</th><th data-field="denda_telat">Denda telat</th><th data-field="bpjs">BPJS</th><th data-field="kasbon">Kasbon</th><th data-field="pinjaman">Pinjaman</th><th data-field="total_diterima">Diterima</th><th data-field="sumber">Sumber</th><th></th></tr></thead>
+          <tbody data-draw="gj-tbl"></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+  <section class="lk-tab" id="slip" hidden>
+    <div>
+      <h2 class="lk-h">Slip Gaji — <span data-draw="lbl-cab">—</span></h2>
+      <p class="lk-take">Slip dibuat dari daftar gaji periode <b data-draw="gj-periode">—</b>. Untuk mencetak, pilih karyawan (atau semua), lalu Share → Export → PDF.</p>
+    </div>
+    <div class="lk-bar">
+      <label for="slip-pilih">Karyawan</label>
+      <select id="slip-pilih" class="dash-select" aria-label="Pilih karyawan" data-draw="slip-pilih" data-source="gaji_gabungan"></select>
+      <span class="lk-hint">Periode mengikuti pilihan di tab Daftar Gaji.</span>
+    </div>
+    <div class="lk-export" data-tab="slip" id="ekspor-slip">
+      <span class="lk-lab">Ekspor slip</span>
+      <button type="button" class="kas-btn sec" data-fmt="csv">⬇ CSV</button>
+      <button type="button" class="kas-btn" data-fmt="pdf">⬇ PDF (siap cetak)</button>
+      <span class="lk-hint">Slip yang dipilih, atau semua karyawan bila pilihan “Semua karyawan”.</span>
+      <p class="kas-msg" data-draw="exp-pesan" hidden></p>
+    </div>
+    <div class="slip-grid" data-draw="slip-isi" data-source="gaji_gabungan slip_gaji"></div>
+  </section>
+
+  <section class="lk-tab" id="pengaturan" hidden>
+    <div>
+      <h2 class="lk-h">Pengaturan</h2>
+      <p class="lk-take">Atur judul website, cabang dan admin. Perubahan berlaku untuk semua orang yang membuka dashboard ini.</p>
+    </div>
+    <p class="kas-msg" id="set-pesan" data-draw="set-pesan" hidden></p>
+
+    <section class="lk-sec" id="set-akun">
+      <h2>Akun &amp; login</h2>
+      <p class="lk-take" data-draw="akun-detail">—</p>
+      <ul class="lk-steps">
+        <li><b>Masuk (login):</b> buka link dashboard ini dan masuk dengan akun Claude. Tidak perlu kata sandi terpisah — akun Claude itulah login-nya.</li>
+        <li><b>Keluar (logout):</b> keluar dari akun Claude Anda (menu profil di Claude → Log out). Setelah itu dashboard tidak bisa dibuka sampai masuk lagi.</li>
+        <li><b>Siapa yang boleh membuka:</b> diatur pemilik lewat tombol <b>Share</b> di atas dashboard. Orang yang tidak dibagikan tidak bisa membukanya.</li>
+      </ul>
+    </section>
+
+    <section class="lk-sec" id="set-pengguna">
+      <h2>Pengguna &amp; login</h2>
+      <p class="lk-note">Setelah ada pengguna, dashboard meminta <b>nama dan PIN</b> setiap kali dibuka, dan ada tombol <b>Keluar</b> di kanan atas. Sesi berakhir otomatis setelah 30 menit tidak aktif atau 12 jam. <b>Admin</b> bisa menambah/mengubah data dan pengaturan; <b>Pembaca</b> hanya melihat. Pengguna yang diberi cabang hanya melihat cabang itu. Pemilik dashboard selalu bisa masuk lewat tombol “Masuk sebagai pemilik”.</p>
+      <p class="kas-msg" data-draw="set-akun-pesan" hidden></p>
+      <form class="kas-form admin-only" id="set-akun-form" style="margin-bottom:var(--cds-gap-md)">
+        <label class="wide">Nama pengguna<input class="kas-in" type="text" name="nama_pengguna" maxlength="40" placeholder="mis. Faza" autocomplete="off" required></label>
+        <label>PIN (min. 4)<input class="kas-in" type="password" name="pin_baru" minlength="4" maxlength="32" autocomplete="new-password" required></label>
+        <label>Peran<select class="kas-in" name="peran"><option value="Admin">Admin</option><option value="Pembaca">Pembaca</option></select></label>
+        <label>Cabang<select class="kas-in" name="cabang_pengguna" data-draw="cab-opsi-semua" data-source="daftar_cabang"></select></label>
+        <button class="kas-btn" type="submit">Tambah pengguna</button>
+      </form>
+      <div class="lk-tw">
+        <table class="lk-tbl" data-source="akun_list" data-row-key="id" id="set-akun-tabel">
+          <thead><tr><th data-field="nama">Nama</th><th data-field="peran">Peran</th><th data-field="cabang">Cabang</th><th></th></tr></thead>
+          <tbody data-draw="set-akun-list"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lk-sec" id="set-judul">
+      <h2>Judul website</h2>
+      <p class="lk-note" data-draw="set-judul-now" data-source="pengaturan_umum">—</p>
+      <form class="kas-form admin-only" id="set-judul-form">
+        <label class="wide">Judul<input class="kas-in" type="text" name="judul" maxlength="80" placeholder="mis. Laporan Keuangan Jembar Group 2026"></label>
+        <label class="wide">Subjudul (teks kecil di atas judul)<input class="kas-in" type="text" name="subjudul" maxlength="60" placeholder="mis. Jembar Group · Keuangan"></label>
+        <button class="kas-btn" type="submit">Simpan judul</button>
+      </form>
+    </section>
+
+    <section class="lk-sec" id="set-cabang-sec">
+      <h2>Cabang</h2>
+      <p class="lk-note">Cabang yang disembunyikan atau dihapus tidak muncul di pilihan, tetapi transaksinya tetap tersimpan. Nama cabang yang sudah dipakai sebaiknya tidak diganti karena data dicatat dengan nama itu.</p>
+      <form class="kas-form admin-only" id="set-cabang-form" style="margin-bottom:var(--cds-gap-md)">
+        <label class="wide">Nama cabang baru<input class="kas-in" type="text" name="nama_cabang" maxlength="60" placeholder="mis. Jembar Tasikmalaya" required></label>
+        <button class="kas-btn" type="submit">Tambah cabang</button>
+      </form>
+      <div class="lk-tw">
+        <table class="lk-tbl" data-source="cabang_list" data-row-key="id" id="set-cabang-tabel">
+          <thead><tr><th>No</th><th data-field="nama">Nama cabang</th><th data-field="aktif">Status</th><th></th></tr></thead>
+          <tbody data-draw="set-cabang"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lk-sec" id="set-admin-sec">
+      <h2>Admin</h2>
+      <p class="lk-note">Admin bisa menambah, mengubah dan menghapus data serta mengubah pengaturan. Orang lain hanya bisa melihat. Agar admin benar-benar bisa menyimpan, bagikan juga dashboard ke orang itu dengan akses <b>Edit</b> lewat tombol Share.</p>
+      <div class="adm-list" data-draw="set-admin" data-source="admin_list"></div>
+      <div class="admin-only" style="margin-top:var(--cds-gap-md)">
+        <label class="adm-cari">Tambah admin<input class="kas-in" type="search" id="set-admin-cari" placeholder="Ketik nama orang di organisasi Anda…" autocomplete="off"></label>
+        <div class="adm-list" data-draw="set-admin-hasil"></div>
+      </div>
+    </section>
+  </section>
+</div>
+
+<script src="core.js"></script>
+<script src="calc.js"></script>
+<script src="laporan.js"></script>
+<script src="kas.js"></script>
+<script src="jajanan.js"></script>
+<script src="gaji.js"></script>
+<script src="pengaturan.js"></script>
+<script src="login.js"></script>
+<script src="export.js"></script>

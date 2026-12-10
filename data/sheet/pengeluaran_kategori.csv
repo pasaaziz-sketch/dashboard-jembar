@@ -1,0 +1,181 @@
+kategori,bulan,no_bulan,jumlah
+Pengeluaran Kasir,Jan,1,60220000
+Pengeluaran Kasir,Feb,2,61328000
+Pengeluaran Kasir,Mar,3,65052000
+Pengeluaran Kasir,Apr,4,43475000
+Pengeluaran Kasir,Mei,5,50356000
+Pengeluaran Kasir,Jun,6,51489000
+Pengeluaran Kasir,Jul,7,47163000
+Pengeluaran Kasir,Agu,8,49144000
+Pengeluaran Kasir,Sep,9,45153000
+Pengeluaran Kasir,Okt,10,50278000
+Pengeluaran Kasir,Nov,11,46012000
+Pengeluaran Kasir,Des,12,18709000
+PPN & Pajak,Jan,1,41481000
+PPN & Pajak,Feb,2,61850000
+PPN & Pajak,Mar,3,65336000
+PPN & Pajak,Apr,4,32340000
+PPN & Pajak,Mei,5,30949000
+PPN & Pajak,Jun,6,32257000
+PPN & Pajak,Jul,7,33304000
+PPN & Pajak,Agu,8,35699000
+PPN & Pajak,Sep,9,29217000
+PPN & Pajak,Okt,10,33912000
+PPN & Pajak,Nov,11,29719000
+PPN & Pajak,Des,12,8952000
+Gaji & Upah Karyawan,Jan,1,51849000
+Gaji & Upah Karyawan,Feb,2,49384000
+Gaji & Upah Karyawan,Mar,3,32016000
+Gaji & Upah Karyawan,Apr,4,60697000
+Gaji & Upah Karyawan,Mei,5,46861000
+Gaji & Upah Karyawan,Jun,6,46239000
+Gaji & Upah Karyawan,Jul,7,49780000
+Gaji & Upah Karyawan,Agu,8,51407000
+Gaji & Upah Karyawan,Sep,9,46153000
+Gaji & Upah Karyawan,Okt,10,51119000
+Gaji & Upah Karyawan,Nov,11,47718000
+Gaji & Upah Karyawan,Des,12,1300000
+Ayam,Jan,1,36446000
+Ayam,Feb,2,66020000
+Ayam,Mar,3,77237000
+Ayam,Apr,4,28233000
+Ayam,Mei,5,31557000
+Ayam,Jun,6,29162000
+Ayam,Jul,7,28353000
+Ayam,Agu,8,28172000
+Ayam,Sep,9,28997000
+Ayam,Okt,10,34407000
+Ayam,Nov,11,27416000
+Ayam,Des,12,7291000
+Gurame & Seafood,Jan,1,44994000
+Gurame & Seafood,Feb,2,57230000
+Gurame & Seafood,Mar,3,67776000
+Gurame & Seafood,Apr,4,26523000
+Gurame & Seafood,Mei,5,27957000
+Gurame & Seafood,Jun,6,43743000
+Gurame & Seafood,Jul,7,38923000
+Gurame & Seafood,Agu,8,43882000
+Gurame & Seafood,Sep,9,32657000
+Gurame & Seafood,Okt,10,27380000
+Gurame & Seafood,Nov,11,33144000
+Gurame & Seafood,Des,12,7159000
+Koperasi,Jan,1,21780000
+Koperasi,Feb,2,47152000
+Koperasi,Mar,3,36838000
+Koperasi,Apr,4,31402000
+Koperasi,Mei,5,21451000
+Koperasi,Jun,6,36131000
+Koperasi,Jul,7,33423000
+Koperasi,Agu,8,43149000
+Koperasi,Sep,9,27425000
+Koperasi,Okt,10,35462000
+Koperasi,Nov,11,29603000
+Koperasi,Des,12,11496000
+Beras,Jan,1,34540000
+Beras,Feb,2,45865000
+Beras,Mar,3,51110000
+Beras,Apr,4,27345000
+Beras,Mei,5,32340000
+Beras,Jun,6,35120000
+Beras,Jul,7,29470000
+Beras,Agu,8,31865000
+Beras,Sep,9,29425000
+Beras,Okt,10,32775000
+Beras,Nov,11,25950000
+Beras,Des,12,10250000
+Belanja Pasar,Jan,1,22819000
+Belanja Pasar,Feb,2,26693000
+Belanja Pasar,Mar,3,32833000
+Belanja Pasar,Apr,4,21707000
+Belanja Pasar,Mei,5,21955000
+Belanja Pasar,Jun,6,25009000
+Belanja Pasar,Jul,7,18847000
+Belanja Pasar,Agu,8,22629000
+Belanja Pasar,Sep,9,16239000
+Belanja Pasar,Okt,10,22484000
+Belanja Pasar,Nov,11,21681000
+Belanja Pasar,Des,12,5895000
+Jajanan & Otak-otak,Jan,1,21087000
+Jajanan & Otak-otak,Feb,2,23814000
+Jajanan & Otak-otak,Mar,3,31984000
+Jajanan & Otak-otak,Apr,4,20191000
+Jajanan & Otak-otak,Mei,5,22036000
+Jajanan & Otak-otak,Jun,6,22737000
+Jajanan & Otak-otak,Jul,7,22449000
+Jajanan & Otak-otak,Agu,8,22920000
+Jajanan & Otak-otak,Sep,9,18732000
+Jajanan & Otak-otak,Okt,10,22016000
+Jajanan & Otak-otak,Nov,11,17482000
+Jajanan & Otak-otak,Des,12,6054000
+Daging (H. Omay),Jan,1,9339000
+Daging (H. Omay),Feb,2,17360000
+Daging (H. Omay),Mar,3,18035000
+Daging (H. Omay),Apr,4,12974000
+Daging (H. Omay),Mei,5,7836000
+Daging (H. Omay),Jun,6,19962000
+Daging (H. Omay),Jul,7,10614000
+Daging (H. Omay),Agu,8,13891000
+Daging (H. Omay),Sep,9,8319000
+Daging (H. Omay),Okt,10,14531000
+Daging (H. Omay),Nov,11,14006000
+Daging (H. Omay),Des,12,4951000
+Gas,Jan,1,10752000
+Gas,Feb,2,11328000
+Gas,Mar,3,12672000
+Gas,Apr,4,9128000
+Gas,Mei,5,9285000
+Gas,Jun,6,12663000
+Gas,Jul,7,10124000
+Gas,Agu,8,10306000
+Gas,Sep,9,9116000
+Gas,Okt,10,11856000
+Gas,Nov,11,9804000
+Gas,Des,12,2052000
+Buah,Jan,1,10550000
+Buah,Feb,2,12908000
+Buah,Mar,3,11824000
+Buah,Apr,4,7788000
+Buah,Mei,5,8697000
+Buah,Jun,6,6297000
+Buah,Jul,7,8440000
+Buah,Agu,8,8993000
+Buah,Sep,9,6337000
+Buah,Okt,10,5998000
+Buah,Nov,11,4338000
+Buah,Des,12,1981000
+Setoran Pemilik,Jan,1,0
+Setoran Pemilik,Feb,2,0
+Setoran Pemilik,Mar,3,0
+Setoran Pemilik,Apr,4,0
+Setoran Pemilik,Mei,5,0
+Setoran Pemilik,Jun,6,26000000
+Setoran Pemilik,Jul,7,9000000
+Setoran Pemilik,Agu,8,10025000
+Setoran Pemilik,Sep,9,20000000
+Setoran Pemilik,Okt,10,10000000
+Setoran Pemilik,Nov,11,5000000
+Setoran Pemilik,Des,12,0
+Simpanan Kas,Jan,1,835000
+Simpanan Kas,Feb,2,596000
+Simpanan Kas,Mar,3,763000
+Simpanan Kas,Apr,4,493000
+Simpanan Kas,Mei,5,585000
+Simpanan Kas,Jun,6,745000
+Simpanan Kas,Jul,7,628000
+Simpanan Kas,Agu,8,628000
+Simpanan Kas,Sep,9,463000
+Simpanan Kas,Okt,10,479000
+Simpanan Kas,Nov,11,583000
+Simpanan Kas,Des,12,288000
+Lain-lain,Jan,1,6474000
+Lain-lain,Feb,2,16476000
+Lain-lain,Mar,3,9872000
+Lain-lain,Apr,4,13006000
+Lain-lain,Mei,5,19428000
+Lain-lain,Jun,6,4584000
+Lain-lain,Jul,7,3751000
+Lain-lain,Agu,8,6368000
+Lain-lain,Sep,9,3110000
+Lain-lain,Okt,10,13183000
+Lain-lain,Nov,11,5802000
+Lain-lain,Des,12,8472000
