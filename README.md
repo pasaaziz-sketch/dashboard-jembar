@@ -15,7 +15,8 @@ Versi web (GitHub Pages): https://pasaaziz-sketch.github.io/dashboard-jembar/
 | `dashboard/` | Kode tampilan: `index.html`, `app.css` dan skrip JS |
 | `data/sheet/` | Data dari Google Sheet dalam format CSV: penjualan harian, kategori pengeluaran, metode bayar, jajanan dan daftar gaji |
 | `docs/` | Versi web mandiri untuk GitHub Pages: kode yang sama ditambah `runtime.js` (pengganti runtime Claude) |
-| `tools/build_pages.py` | Membangun ulang `docs/` dari `dashboard/` dan `data/` |
+| `appsscript/` | Versi Google Sheets + Apps Script: data bersama di Google Sheet |
+| `tools/build_pages.py` | Membangun ulang `docs/` dan `appsscript/app.html` dari `dashboard/` dan `data/` |
 | `data/input/` | Salinan data yang sudah diinput lewat dashboard per 10 Des 2026: transaksi buku kas, input gaji dan daftar cabang |
 
 ### Skrip di `dashboard/`
@@ -33,6 +34,12 @@ Skrip dimuat dengan urutan seperti di bawah.
 | `pengaturan.js` | Judul website, cabang, admin dan pengguna |
 | `login.js` | Login dengan nama dan PIN, logout, batas waktu sesi |
 | `export.js` | Ekspor semua laporan ke PDF dan CSV |
+
+## Versi Google Sheets + Apps Script (data bersama)
+
+- `appsscript/Code.gs`: server Apps Script yang menyimpan data di Google Sheet dan memeriksa login.
+- `appsscript/app.html`: tampilan satu file yang disajikan oleh Code.gs.
+- Cara pasang: [appsscript/PANDUAN.md](appsscript/PANDUAN.md).
 
 ## Versi web (GitHub Pages)
 
